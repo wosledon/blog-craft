@@ -1,8 +1,12 @@
 # blog-craft
 
-用 Codex / Qwen Code 技能把 Markdown 发布到中文技术平台：博客园、CSDN、掘金、知乎、微信公众号。
+用通用 Agent Skills 把 Markdown 发布到中文技术平台：博客园、CSDN、掘金、知乎、微信公众号。
 
 默认先存草稿；公开或群发动作必须得到明确确认。微信公众号只创建草稿，发布留在公众平台后台完成。
+
+## 兼容性
+
+核心是通用的 `SKILL.md` + `scripts/`，不绑定特定 Agent。任何能加载 `SKILL.md` 并执行 Python/Node 脚本的运行时都可以使用，例如 Codex、Qwen Code 等。`agents/openai.yaml` 只是可选的 UI 元数据，其他运行时可以忽略。
 
 ## 技能
 
@@ -40,7 +44,7 @@ python ~/.agents/skills/skill-installer/scripts/install-skill-from-github.py \
   --dest "<your-project>/.agents/skills"
 ```
 
-只装一个平台就只传对应的 `--path`。如果使用 Codex 默认技能目录，可以省略 `--dest`（默认 `~/.codex/skills`）。
+只装一个平台就只传对应的 `--path`。上面的命令以 Codex 的 `skill-installer` 为例；如果使用 Codex 默认技能目录，可以省略 `--dest`（默认 `~/.codex/skills`）。其他运行时把 `--dest` 换成对应的技能目录，或者直接把 `skills/<name>` 复制过去。
 
 ### 在本仓库内开发
 
@@ -48,11 +52,11 @@ python ~/.agents/skills/skill-installer/scripts/install-skill-from-github.py \
 powershell -ExecutionPolicy Bypass -File scripts/link-skills.ps1
 ```
 
-脚本会创建 `.agents/skills/<name>` 目录联接（junction），指向 `skills/<name>`。这样本项目的 Codex / Qwen Code 能发现技能，同时不会复制出第二份文件。Unix 环境用 `scripts/link-skills.sh`。
+脚本会创建 `.agents/skills/<name>` 目录联接（junction），指向 `skills/<name>`。这样支持项目级技能发现的 Agent（例如 Codex、Qwen Code）能发现技能，同时不会复制出第二份文件；其他运行时按自己的技能目录约定放置即可。Unix 环境用 `scripts/link-skills.sh`。
 
 ### 手动安装
 
-把 `skills/<name>` 复制到 `<project>/.agents/skills/<name>` 或 `~/.agents/skills/<name>`。
+把 `skills/<name>` 复制到该运行时的技能目录，例如 Codex 的 `~/.codex/skills/<name>`、Qwen Code 的 `~/.agents/skills/<name>`，或项目的 `.agents/skills/<name>`。
 
 ## 配置
 
