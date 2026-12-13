@@ -1,0 +1,4 @@
+interface:
+  display_name: "博客园发布"
+  short_description: "通过 MetaWeblog API 发布或更新博客园文章，并自动上传本地图片"
+  default_prompt: "Use $cnblogs-publish to publish this Markdown post to 博客园 as a draft."

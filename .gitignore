@@ -1,0 +1,17 @@
+# Local publishing state: tokens, cookies, caches, drafts, previews
+.blog-craft/
+output/
+.playwright-cli/
+node_modules/
+
+# Generated project-local skill links
+.agents/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS noise
+.DS_Store
+Thumbs.db

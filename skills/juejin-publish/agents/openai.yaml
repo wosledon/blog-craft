@@ -1,0 +1,4 @@
+interface:
+  display_name: "掘金发布"
+  short_description: "用真实浏览器把 Markdown 文章存草稿或发布到掘金"
+  default_prompt: "Use $juejin-publish to save this Markdown post as a Juejin draft."

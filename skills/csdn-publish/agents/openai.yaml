@@ -1,0 +1,4 @@
+interface:
+  display_name: "CSDN 发布"
+  short_description: "用真实浏览器把 Markdown 文章存草稿或发布到 CSDN"
+  default_prompt: "Use $csdn-publish to save this Markdown post as a CSDN draft."

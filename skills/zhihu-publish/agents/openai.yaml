@@ -1,0 +1,4 @@
+interface:
+  display_name: "知乎发布"
+  short_description: "用真实浏览器把 Markdown 文章存草稿或发布到知乎"
+  default_prompt: "Use $zhihu-publish to save this Markdown post as a Zhihu draft."
